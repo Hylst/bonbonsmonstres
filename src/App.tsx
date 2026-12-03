@@ -179,6 +179,7 @@ export default function App() {
               onClick={() => act(togglePause)}
               disabled={g.phase !== "playing" && g.phase !== "paused"}
               title="Pause (P)"
+              aria-label={g.phase === "paused" ? "Reprendre la partie" : "Mettre la partie en pause"}
             >
               {g.phase === "paused" ? "▶" : "❚❚"}
             </button>
@@ -190,10 +191,11 @@ export default function App() {
                 setMutedState(!muted);
               }}
               title="Son"
+              aria-label={muted ? "Activer le son" : "Couper le son"}
             >
               {muted ? "🔇" : "🔊"}
             </button>
-            <button className="px-btn ghost" onClick={resetAll} title="Nouvelle partie">
+            <button className="px-btn ghost" onClick={resetAll} title="Nouvelle partie" aria-label="Nouvelle partie">
               ↺
             </button>
           </div>
